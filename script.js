@@ -395,7 +395,7 @@ if (whatsappBtn) {
         e.preventDefault();
         // Aquí puedes personalizar el mensaje de WhatsApp
         const message = encodeURIComponent('Hola, me gustaría recibir más información sobre las casas ALDA.');
-        const phoneNumber = '5493425123456'; // Cambiar por el número real
+        const phoneNumber = '5493425929579';
         window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
     });
 }
