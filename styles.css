@@ -1199,34 +1199,50 @@ body {
     }
 
     .hero {
-        height: 60vh;
+        height: auto;
         margin-top: 60px;
         min-height: auto;
+        padding: 2rem 1rem 0.5rem;
+    }
+
+    .hero-content{
+        margin-bottom: 1.5rem;
     }
 
     .hero-title {
         font-size: 2rem;
-        padding: 1rem;
+        padding: 0 1rem 1rem;
     }
 
     .hero-subtitle {
         font-size: 1rem;
     }
 
+    .hero-cta {
+        margin-bottom: 1rem;
+    }
+
     .stats {
         flex-direction: column;
         align-items: center;
-        padding: 1.5rem;
+        padding: 1rem;
+        gap: 1rem;
+        margin-bottom: 0;
+        position: relative;
     }
 
     .stat-card {
         width: 100%;
-        max-width: 300px;
-        padding: 1.5rem 2rem;
+        max-width: 350px;
+        padding: 1.2rem 2rem;
     }
 
     .stat-card h2 {
         font-size: 2.5rem;
+    }
+
+    .services {
+        padding: 3rem 1.5rem;
     }
 
     .services-content h2 {
@@ -1241,12 +1257,20 @@ body {
         font-size: 0.95rem;
     }
 
+    .about {
+        padding: 3rem 1.5rem;
+    }
+
     .about-content h2 {
         font-size: 2rem;
     }
 
     .about-content h3 {
         font-size: 1.1rem;
+    }
+
+    .why-us {
+        padding: 3rem 1rem;
     }
 
     .why-us-header h2 {
@@ -1260,31 +1284,82 @@ body {
 
     .models {
         padding: 3rem 1rem;
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+
+    .models-header {
+        display: block;
+        margin-bottom: 2rem;
     }
 
     .models-header h2 {
         font-size: 2rem;
     }
 
+    .models-header p {
+        font-size: 0.95rem;
+        padding: 0 0.5rem;
+    }
+
     .model-category {
-        margin-bottom: 3rem;
-        padding: 2rem 1.5rem;
+        display: block !important;
+        grid-template-columns: 1fr;
+        margin-bottom: 2rem;
+        padding: 1.5rem;
+    }
+
+    .model-info {
+        margin-bottom: 2rem;
+    }
+
+    .model-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
     }
 
     .model-info h3 {
         font-size: 1.6rem;
     }
 
+    .model-price {
+        font-size: 1.5rem;
+    }
+
+    .model-description {
+        font-size: 1rem;
+    }
+
+    .model-features {
+        margin-bottom: 1.5rem;
+    }
+
+    .model-features li {
+        font-size: 0.9rem;
+    }
+
     .model-actions {
         flex-direction: column;
+        width: 100%;
+    }
+
+    .model-actions button {
+        width: 100%;
     }
 
     .model-gallery {
         grid-template-columns: 1fr;
+        gap: 0.8rem;
     }
 
     .model-gallery img {
-        height: 250px;
+        height: 220px;
+    }
+
+    .transparency {
+        padding: 3rem 1rem;
     }
 
     .transparency-overlay h2 {
@@ -1300,14 +1375,33 @@ body {
         font-size: 1.3rem;
     }
 
+    .process {
+        padding: 3rem 1rem;
+    }
+
     .process h2 {
         font-size: 2rem;
+    }
+
+    .testimonials {
+        padding: 3rem 1rem;
+    }
+
+    .testimonials-grid {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+        margin: 3rem auto 0;
+        padding: 0 1rem;
     }
 
     .testimonials h2 {
         font-size: 2rem;
     }
 
+    .projects-gallery {
+        padding: 3rem 1rem;
+    }
+    
     .projects-gallery h2 {
         font-size: 2rem;
     }
@@ -1316,9 +1410,41 @@ body {
         padding: 2rem 1rem;
     }
 
+    .contact-wrapper {
+        grid-template-columns: 1fr;
+        padding: 0;
+        gap: 2rem;
+    }
+
+    .contact-info,
+    .contact-form {
+        text-align: center;
+    }
+
     .contact-info h2,
     .contact-form h2 {
         font-size: 1.6rem;
+        text-align: center;
+    }
+
+    .contact-details p {
+        font-size: 0.85rem;
+        word-break: break-word;
+        justify-content: center;
+    }
+
+    .location h3 {
+        justify-content: center; 
+    }
+
+    .social-links {
+        justify-content: center;
+    }
+
+    .social-links a {
+        width: 40px; 
+        height: 40px;
+        font-size: 1.3rem; 
     }
 
     .footer {
@@ -1344,15 +1470,21 @@ body {
 
 @media (max-width: 480px) {
     .hero {
-        height: 50vh;
+        padding: 1.5rem 0.5rem 0.5rem;
     }
 
     .hero-title {
         font-size: 1.5rem;
+        padding: 0 0.5rem 1rem;
     }
 
     .hero-subtitle {
         font-size: 0.9rem;
+        padding: 0 0.5rem;
+    }
+
+    .stat-card {
+        padding: 1rem 1.5rem;
     }
 
     .stat-card h2 {
