@@ -118,12 +118,12 @@ allCTAButtons.forEach(button => {
 });
 
 // Botones outline "VER PLANO"
-const outlineButtons = document.querySelectorAll('.btn-outline');
-outlineButtons.forEach(button => {
-    button.addEventListener('click', () => {
-        alert('Los planos estarán disponibles próximamente. Contáctanos para más información.');
-    });
-});
+// const outlineButtons = document.querySelectorAll('.btn-outline');
+// outlineButtons.forEach(button => {
+//     button.addEventListener('click', () => {
+//         alert('Los planos estarán disponibles próximamente. Contáctanos para más información.');
+//     });
+// });
 
 // Validación del formulario
 const contactForm = document.querySelector('.contact-form form');
