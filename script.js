@@ -63,11 +63,11 @@ processSteps.forEach((step, index) => {
 });
 
 // Botones de "SOLICITAR REUNIÓN" y CTAs principales
-const allCTAButtons = document.querySelectorAll('.btn-reunion, .btn-primary, .hero-cta .btn-primary');
+const allCTAButtons = document.querySelectorAll('.btn-reunion, .btn-primary, .btn-secondary, .hero-cta .btn-primary');
 allCTAButtons.forEach(button => {
     button.addEventListener('click', (e) => {
         // Si es un botón "Ver plano" o "Ver proyectos", no hacer scroll
-        if (button.textContent.includes('VER PLANO') || button.textContent.includes('Ver proyectos')) {
+        if (button.textContent.includes('VER PLANO')) {
             e.preventDefault();
             alert('Esta funcionalidad estará disponible próximamente.');
             return;
@@ -77,6 +77,21 @@ allCTAButtons.forEach(button => {
         if (button.textContent.includes('Descubre tu modelo ideal')) {
             e.preventDefault();
             const modelosSection = document.querySelector('#modelos');
+            if (modelosSection) {
+                const headerHeight = document.querySelector('.header').offsetHeight;
+                const targetPosition = modelosSection.offsetTop - headerHeight;
+                window.scrollTo({
+                    top: targetPosition,
+                    behavior: 'smooth'
+                });
+            }
+            return;
+        }
+
+         // Si es "ver proyectos", ir a proyectos realizados
+         if (button.textContent.includes('Ver proyectos')) {
+            e.preventDefault();
+            const modelosSection = document.querySelector('#proyectos');
             if (modelosSection) {
                 const headerHeight = document.querySelector('.header').offsetHeight;
                 const targetPosition = modelosSection.offsetTop - headerHeight;
@@ -388,17 +403,16 @@ const testimonialsObserver = new IntersectionObserver((entries) => {
 
 testimonialCards.forEach(card => testimonialsObserver.observe(card));
 
-// WhatsApp floating button animation
-const whatsappBtn = document.querySelector('.whatsapp-float');
-if (whatsappBtn) {
-    whatsappBtn.addEventListener('click', (e) => {
+// WhatsApp: botón flotante y botones "SOLICITAR REUNIÓN"
+const whatsappBtns = document.querySelectorAll('.whatsapp-float, .btn-reunion, .btn-whatsapp');
+whatsappBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
         e.preventDefault();
-        // Aquí puedes personalizar el mensaje de WhatsApp
         const message = encodeURIComponent('Hola, me gustaría recibir más información sobre las casas ALDA.');
         const phoneNumber = '5493425929579';
         window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
     });
-}
+});
 
 // Inicialización: Asegurar que el primer paso del proceso esté activo
 if (processSteps.length > 0 && !document.querySelector('.step.active')) {
