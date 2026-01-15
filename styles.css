@@ -142,6 +142,7 @@ body {
     transition: all 0.3s;
     font-family: 'Montserrat', sans-serif;
     font-size: 0.95rem;
+    text-decoration: none;
 }
 
 .btn-reunion,
