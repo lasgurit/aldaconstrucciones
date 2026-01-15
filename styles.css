@@ -1125,15 +1125,16 @@ body {
 
 .steel-badge {
     position: absolute;
-    top: 30px;
-    left: -35px;
+    top: 40px;
+    left: -55px;
     background: var(--primary-color);
     color: white;
-    padding: 0.5rem 3rem;
+    padding: 0.5rem 3.5rem;
     font-size: 0.85rem;
     font-weight: 700;
     transform: rotate(-45deg);
     letter-spacing: 1px;
+    z-index: 5;
 }
 
 .steel-content {
@@ -1180,6 +1181,16 @@ body {
 }
 
 /* Responsive */
+@media (max-width: 1400px) {
+    .steel-badge {
+        top: 30px;
+        left: -55px;
+        font-size: 0.7rem;
+        padding: 0.4rem 3rem;
+    }
+}
+
+
 @media (max-width: 1200px) {
     .services,
     .about,
@@ -1197,6 +1208,13 @@ body {
 
     .model-category {
         padding: 2rem;
+    }
+
+    .steel-badge {
+        top: 30px;
+        left: -55px;
+        font-size: 0.7rem;
+        padding: 0.4rem 3rem;
     }
 }
 
@@ -1254,6 +1272,13 @@ body {
 
     .hero-cta button {
         width: 100%;
+    }
+
+    .steel-badge {
+        top: 30px;
+        left: -50px;
+        font-size: 0.7rem;
+        padding: 0.4rem 3rem;
     }
 }
 
@@ -1584,13 +1609,15 @@ body {
     }
 
     .steel-badge {
-        top: 20px;
-        left: -40px;
-        font-size: 0.75rem;
+        top: 30px;
+        left: -50px;
+        font-size: 0.7rem;
+        padding: 0.4rem 3rem;
     }
 
     .steel-content h2 {
         font-size: 2rem;
+        margin-top: 1rem;
     }
 
     .steel-gallery {
