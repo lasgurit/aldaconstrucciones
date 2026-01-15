@@ -1,3 +1,8 @@
+// Inicializar EmailJS
+(function() {
+    emailjs.init("0Su86khUdC40jUfNk"); // Public Key
+})();
+
 // Smooth scrolling para los enlaces de navegación
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
@@ -117,26 +122,18 @@ allCTAButtons.forEach(button => {
     });
 });
 
-// Botones outline "VER PLANO"
-// const outlineButtons = document.querySelectorAll('.btn-outline');
-// outlineButtons.forEach(button => {
-//     button.addEventListener('click', () => {
-//         alert('Los planos estarán disponibles próximamente. Contáctanos para más información.');
-//     });
-// });
-
-// Validación del formulario
+// Validación del formulario con EmailJS - CORREGIDO
 const contactForm = document.querySelector('.contact-form form');
 if (contactForm) {
     contactForm.addEventListener('submit', (e) => {
         e.preventDefault();
         
         // Obtener valores del formulario
-        const nombre = contactForm.querySelector('input[type="text"]').value;
-        const email = contactForm.querySelector('input[type="email"]').value;
-        const telefono = contactForm.querySelector('input[type="tel"]').value;
-        const mensaje = contactForm.querySelector('textarea').value;
-        const terms = contactForm.querySelector('#terms').checked;
+        const nombre = contactForm.querySelector('input[name="nombre"]').value.trim();
+        const email = contactForm.querySelector('input[name="email"]').value.trim();
+        const telefono = contactForm.querySelector('input[name="telefono"]').value.trim();
+        const mensaje = contactForm.querySelector('textarea[name="mensaje"]').value.trim();
+        const termsCheckbox = contactForm.querySelector('#terms');
         
         // Validaciones básicas
         if (!nombre || !email || !telefono || !mensaje) {
@@ -144,7 +141,7 @@ if (contactForm) {
             return;
         }
         
-        if (!terms) {
+        if (!termsCheckbox || !termsCheckbox.checked) {
             alert('Debes aceptar los términos y condiciones');
             return;
         }
@@ -156,10 +153,38 @@ if (contactForm) {
             return;
         }
         
-        // Aquí iría la lógica para enviar el formulario
-        console.log('Formulario enviado:', { nombre, email, telefono, mensaje });
-        alert('¡Gracias por contactarnos! Nos pondremos en contacto contigo pronto.');
-        contactForm.reset();
+        // Cambiar texto del botón mientras se envía
+        const submitBtn = contactForm.querySelector('.btn-submit');
+        const originalText = submitBtn.textContent;
+        submitBtn.textContent = 'ENVIANDO...';
+        submitBtn.disabled = true;
+        
+        // Preparar parámetros para EmailJS - NOMBRES CORREGIDOS
+        const templateParams = {
+            from_name: nombre,      // Cambiado de from_name
+            nombre: nombre,         // Variable adicional que usa tu template
+            email: email,           // Cambiado de from_email a email
+            telefono: telefono,     // Cambiado de phone a telefono
+            mensaje: mensaje        // Cambiado de message a mensaje
+        };
+        
+        console.log('Enviando datos:', templateParams); // Para debug
+        
+        // Enviar email con EmailJS
+        emailjs.send('service_5wmo253', 'template_sw7xtzj', templateParams)
+            .then((response) => {
+                console.log('SUCCESS!', response.status, response.text);
+                alert('¡Gracias por contactarnos! Nos pondremos en contacto contigo pronto.');
+                contactForm.reset();
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+            })
+            .catch((error) => {
+                console.error('FAILED...', error);
+                alert('Hubo un error al enviar el mensaje. Por favor, intenta nuevamente o contáctanos por WhatsApp.');
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+            });
     });
 }
 
@@ -421,3 +446,4 @@ if (processSteps.length > 0 && !document.querySelector('.step.active')) {
 
 console.log('🏠 ALDA Construcciones - Website cargado correctamente');
 console.log('📱 Todas las funcionalidades interactivas están activas');
+console.log('✉️ EmailJS configurado y listo');
