@@ -444,6 +444,6 @@ if (processSteps.length > 0 && !document.querySelector('.step.active')) {
     processSteps[0].classList.add('active');
 }
 
-console.log('🏠 ALDA Construcciones - Website cargado correctamente');
-console.log('📱 Todas las funcionalidades interactivas están activas');
-console.log('✉️ EmailJS configurado y listo');
+// console.log('🏠 ALDA Construcciones - Website cargado correctamente');
+// console.log('📱 Todas las funcionalidades interactivas están activas');
+// console.log('✉️ EmailJS configurado y listo');
