@@ -79,4 +79,4 @@ El plan gratis de EmailJS tiene un cupo mensual de envíos; revisalo en el panel
 - **Obra de Funes:** falta una foto propia (`src/data/obras.ts`); hoy muestra un placeholder.
 - **"Llave en mano":** confirmar con ALDA el alcance de las terminaciones (`src/components/Modalidades.astro`).
 - **Dominio:** si se conecta un dominio propio, Netlify actualiza `URL` solo; revisar el valor de respaldo en `astro.config.mjs` si se buildea en otro lado.
-- **`public/planos/manchester-plano.pdf`:** ya no lo usa ningún modelo pero se sigue publicando. Borrarlo si Manchester no vuelve al catálogo.
+
