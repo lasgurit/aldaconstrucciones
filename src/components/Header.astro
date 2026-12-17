@@ -1,0 +1,270 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { navegacion, whatsappUrl } from '../data/sitio';
+---
+
+<header class="header" data-header>
+  <div class="header__inner container">
+    <a href="/#inicio" class="header__brand">
+      <Logo idPrefix="logo-header" />
+      <span class="visually-hidden">, ir al inicio</span>
+    </a>
+
+    <button
+      class="header__toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="menu-principal"
+      data-menu-toggle
+    >
+      <span class="visually-hidden" data-menu-label>Abrir menú</span>
+      <Icon name="menu" class="header__icon-open" />
+      <Icon name="close" class="header__icon-close" />
+    </button>
+
+    <nav class="header__nav" id="menu-principal" aria-label="Principal" data-menu>
+      <ul class="header__links" role="list">
+        {
+          navegacion.map((item) => (
+            <li>
+              <a href={item.href} class="header__link">
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a
+        class="btn btn--sm header__cta"
+        href={whatsappUrl()}
+        target="_blank"
+        rel="noopener"
+      >
+        <Icon name="whatsapp" />
+        <span>Escribinos</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 100;
+    height: var(--header-h);
+    background: rgb(255 248 243 / 0.92);
+    backdrop-filter: saturate(1.4) blur(12px);
+    -webkit-backdrop-filter: saturate(1.4) blur(12px);
+    border-bottom: 1px solid transparent;
+    transition:
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  .header.is-scrolled {
+    border-bottom-color: var(--color-line);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    height: 100%;
+  }
+
+  .header__brand {
+    display: inline-flex;
+    color: var(--color-ink);
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+  }
+
+  .header__brand :global(.logo__mark) {
+    color: var(--color-primary);
+  }
+
+  .header__brand:hover {
+    color: var(--color-ink);
+  }
+
+  .header__toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: var(--color-sand);
+    color: var(--color-ink);
+  }
+
+  .header__toggle :global(.header__icon-close),
+  .header__toggle[aria-expanded='true'] :global(.header__icon-open) {
+    display: none;
+  }
+
+  .header__toggle[aria-expanded='true'] :global(.header__icon-close) {
+    display: block;
+  }
+
+  .header__nav {
+    position: fixed;
+    inset: var(--header-h) 0 auto;
+    display: none;
+    flex-direction: column;
+    gap: var(--space-5);
+    max-height: calc(100dvh - var(--header-h));
+    overflow-y: auto;
+    padding: var(--space-5) var(--gutter) var(--space-6);
+    background: var(--color-cream);
+    border-bottom: 1px solid var(--color-line);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .header__nav.is-open {
+    display: flex;
+  }
+
+  .header__links {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .header__link {
+    display: block;
+    padding: var(--space-3) var(--space-2);
+    border-bottom: 1px solid var(--color-line);
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .header__link:hover {
+    color: var(--color-primary-strong);
+  }
+
+  .header__cta {
+    align-self: flex-start;
+  }
+
+  /* Sin JS el menú queda visible para no bloquear la navegación. */
+  :global(html:not(.js)) .header__toggle {
+    display: none;
+  }
+
+  :global(html:not(.js)) .header {
+    position: static;
+    height: auto;
+  }
+
+  :global(html:not(.js)) .header__inner {
+    flex-wrap: wrap;
+    padding-block: var(--space-3);
+  }
+
+  :global(html:not(.js)) .header__nav {
+    position: static;
+    display: flex;
+    width: 100%;
+    padding: 0;
+    box-shadow: none;
+    border: 0;
+  }
+
+  @media (min-width: 1024px) {
+    .header__toggle {
+      display: none;
+    }
+
+    .header__nav,
+    :global(html:not(.js)) .header__nav {
+      position: static;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: var(--space-5);
+      width: auto;
+      max-height: none;
+      overflow: visible;
+      padding: 0;
+      background: none;
+      border: 0;
+      box-shadow: none;
+    }
+
+    .header__links {
+      flex-direction: row;
+      gap: var(--space-1);
+    }
+
+    .header__link {
+      padding: var(--space-2) var(--space-3);
+      border: 0;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      font-weight: 600;
+    }
+
+    .header__link:hover {
+      background: var(--color-primary-tint);
+    }
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+  const etiqueta = document.querySelector<HTMLElement>('[data-menu-label]');
+  const escritorio = window.matchMedia('(min-width: 1024px)');
+
+  if (header && toggle && menu && etiqueta) {
+    const setAbierto = (abierto: boolean): void => {
+      toggle.setAttribute('aria-expanded', String(abierto));
+      menu.classList.toggle('is-open', abierto);
+      etiqueta.textContent = abierto ? 'Cerrar menú' : 'Abrir menú';
+    };
+
+    toggle.addEventListener('click', () => {
+      setAbierto(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    menu.addEventListener('click', (evento) => {
+      if (evento.target instanceof Element && evento.target.closest('a')) {
+        setAbierto(false);
+      }
+    });
+
+    document.addEventListener('keydown', (evento) => {
+      if (evento.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setAbierto(false);
+        toggle.focus();
+      }
+    });
+
+    document.addEventListener('click', (evento) => {
+      if (
+        toggle.getAttribute('aria-expanded') === 'true' &&
+        evento.target instanceof Node &&
+        !header.contains(evento.target)
+      ) {
+        setAbierto(false);
+      }
+    });
+
+    escritorio.addEventListener('change', () => setAbierto(false));
+
+    const actualizarSombra = (): void => {
+      header.classList.toggle('is-scrolled', window.scrollY > 8);
+    };
+    actualizarSombra();
+    window.addEventListener('scroll', actualizarSombra, { passive: true });
+  }
+</script>

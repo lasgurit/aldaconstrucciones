@@ -1,0 +1,221 @@
+---
+import Icon, { type NombreIcono } from './Icon.astro';
+import { whatsappUrl, servicios as nombresServicios } from '../data/sitio';
+
+const iconosServicios: NombreIcono[] = ['home', 'clock', 'bulb', 'tools'];
+const servicios = nombresServicios.map((texto, i) => ({ texto, icono: iconosServicios[i] ?? 'home' }));
+
+const valores: { icono: NombreIcono; titulo: string; texto: string }[] = [
+  {
+    icono: 'medal',
+    titulo: 'Experiencia',
+    texto: 'Una década construyendo, nos permite hoy ofrecerte un sistema optimizado y seguro.',
+  },
+  {
+    icono: 'calendar',
+    titulo: 'Planificación',
+    texto:
+      'Nuestro sistema nos permite trabajar con una precisión cronométrica. Sabemos cuándo empezamos y exactamente cuándo terminamos.',
+  },
+  {
+    icono: 'heart',
+    titulo: 'Tu voz en cada rincón',
+    texto:
+      'No entregamos casas en serie. Diseñamos procesos de co-creación donde vos decidís texturas, colores y acabados. Es tu historia, nosotros ponemos la técnica.',
+  },
+];
+---
+
+<section id="quienes-somos" class="section section--white quienes" aria-labelledby="quienes-titulo">
+  <div class="container">
+    <div class="quienes__grid">
+      <div class="quienes__texto" data-reveal>
+        <p class="eyebrow">Quiénes somos</p>
+        <h2 id="quienes-titulo" class="section-title">Construimos soluciones inteligentes, habitamos historias.</h2>
+        <p class="quienes__intro">
+          No se trata de construir grandes edificios, sino de algo más simple y profundo: que cada persona tenga un
+          lugar propio donde escribir su historia.
+        </p>
+        <p>
+          Con esa convicción nació ALDA. Creemos que la casa propia no debe ser una meta inalcanzable ni un proceso
+          lleno de incertidumbres. Con base en Santa Fe y con el sueño de expandirnos a la región, ofrecemos una
+          alternativa moderna, sustentable y, sobre todo, responsable.
+        </p>
+        <p>
+          Nuestra propuesta es honesta: vos construís con nosotros. Porque la solidez de un hogar comienza con la
+          solidez de la palabra. <strong>No prometemos lo que no podemos construir, construimos lo que planificamos con vos.</strong>
+        </p>
+      </div>
+
+      <aside class="servicios" aria-labelledby="servicios-titulo" data-reveal style="--reveal-delay: 120ms">
+        <h3 id="servicios-titulo" class="servicios__titulo">Nuestros servicios</h3>
+        <ul class="servicios__lista" role="list">
+          {
+            servicios.map((servicio) => (
+              <li>
+                <span class="servicios__icono">
+                  <Icon name={servicio.icono} size={22} />
+                </span>
+                {servicio.texto}
+              </li>
+            ))
+          }
+        </ul>
+        <a
+          class="btn btn--light servicios__cta"
+          href={whatsappUrl('Hola, me gustaría solicitar una reunión con ALDA Construcciones.')}
+          target="_blank"
+          rel="noopener"
+        >
+          <Icon name="whatsapp" />
+          Solicitar reunión
+        </a>
+      </aside>
+    </div>
+
+    <div class="valores">
+      <h3 class="valores__titulo" data-reveal>Construcción transparente.<br /> Sin sorpresas, sin demoras.</h3>
+      <ol class="valores__lista" role="list">
+        {
+          valores.map((valor, i) => (
+            <li class="valor" data-reveal style={`--reveal-delay: ${i * 100}ms`}>
+              <span class="valor__icono">
+                <Icon name={valor.icono} size={26} />
+              </span>
+              <h4 class="valor__titulo">{valor.titulo}</h4>
+              <p>{valor.texto}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .quienes__grid {
+    display: grid;
+    gap: var(--space-7);
+    align-items: start;
+  }
+
+  .quienes__texto p {
+    margin-top: var(--space-4);
+    max-width: 38rem;
+    color: var(--color-ink-soft);
+  }
+
+  .quienes__texto strong {
+    color: var(--color-ink);
+  }
+
+  .quienes__texto .quienes__intro {
+    margin-top: var(--space-5);
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    line-height: 1.4;
+  }
+
+  .servicios {
+    padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+    border-radius: var(--radius-xl);
+    background: var(--color-ink);
+    color: var(--color-on-dark);
+  }
+
+  .servicios__titulo {
+    color: var(--color-white);
+    font-size: var(--text-xl);
+  }
+
+  .servicios__lista {
+    display: grid;
+    margin-top: var(--space-4);
+  }
+
+  .servicios__lista li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding-block: var(--space-4);
+    border-bottom: 1px solid rgb(243 230 220 / 0.14);
+    font-weight: 600;
+  }
+
+  .servicios__icono {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--radius-md);
+    background: rgb(245 96 50 / 0.18);
+    color: var(--color-primary);
+  }
+
+  .servicios__cta {
+    width: 100%;
+    margin-top: var(--space-5);
+  }
+
+  .servicios :global(:focus-visible) {
+    box-shadow: 0 0 0 3px var(--color-ink), 0 0 0 6px var(--color-primary);
+  }
+
+  .valores {
+    margin-top: var(--section-y);
+    padding-top: var(--space-7);
+    border-top: 1px solid var(--color-line);
+  }
+
+  .valores__titulo {
+    max-width: 40rem;
+    font-size: var(--text-3xl);
+  }
+
+  .valores__lista {
+    display: grid;
+    gap: var(--space-6);
+    margin-top: var(--space-7);
+  }
+
+  .valor {
+    position: relative;
+    padding-left: var(--space-5);
+    border-left: 3px solid var(--color-primary);
+  }
+
+  .valor__icono {
+    display: inline-grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-primary-soft);
+    color: var(--color-primary-strong);
+  }
+
+  .valor__titulo {
+    margin-top: var(--space-4);
+    font-size: var(--text-xl);
+  }
+
+  .valor p {
+    margin-top: var(--space-2);
+    color: var(--color-muted);
+  }
+
+  @media (min-width: 768px) {
+    .valores__lista {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .quienes__grid {
+      grid-template-columns: 1.3fr 1fr;
+      gap: var(--space-8);
+    }
+  }
+</style>

@@ -1,0 +1,212 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { sitio, direccionCompleta, mapaLinkUrl, whatsappUrl } from '../data/sitio';
+
+const anio = new Date().getFullYear();
+
+const links = [
+  { href: '/#quienes-somos', label: 'Quiénes somos' },
+  { href: '/#modelos', label: 'Modelos' },
+  { href: '/#modalidades', label: 'Cómo construimos' },
+  { href: '/#obras', label: 'Obras realizadas' },
+  { href: '/#proceso', label: 'Proceso' },
+  { href: '/#contacto', label: 'Contacto' },
+  { href: sitio.terminosUrl, label: 'Términos y Condiciones' },
+  { href: sitio.privacidadUrl, label: 'Política de privacidad' },
+];
+---
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <Logo idPrefix="logo-footer" />
+      <p class="footer__lema">{sitio.lema}.</p>
+      <ul class="footer__social" role="list">
+        <li>
+          <a href={sitio.redes.instagram} target="_blank" rel="noopener" aria-label="Instagram de ALDA Construcciones">
+            <Icon name="instagram" size={20} />
+          </a>
+        </li>
+        <li>
+          <a href={sitio.redes.facebook} target="_blank" rel="noopener" aria-label="Facebook de ALDA Construcciones">
+            <Icon name="facebook" size={20} />
+          </a>
+        </li>
+        <li>
+          <a href={whatsappUrl()} target="_blank" rel="noopener" aria-label="WhatsApp de ALDA Construcciones">
+            <Icon name="whatsapp" size={20} />
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="footer__title">Contacto</h2>
+      <ul class="footer__list" role="list">
+        <li>
+          <Icon name="pin" size={18} />
+          <a href={mapaLinkUrl} target="_blank" rel="noopener">{direccionCompleta}</a>
+        </li>
+        <li>
+          <Icon name="whatsapp" size={18} />
+          <a href={whatsappUrl()} target="_blank" rel="noopener">{sitio.whatsapp.visible}</a>
+        </li>
+        <li>
+          <Icon name="mail" size={18} />
+          <a href={`mailto:${sitio.email}`}>{sitio.email}</a>
+        </li>
+      </ul>
+    </div>
+
+    <nav aria-label="Links útiles">
+      <h2 class="footer__title">Links útiles</h2>
+      <ul class="footer__list footer__list--links" role="list">
+        {
+          links.map((link) => (
+            <li>
+              <a href={link.href}>{link.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+
+  <div class="container footer__bottom">
+    <p>© {anio} ALDA Construcciones. Todos los derechos reservados.</p>
+    <p>
+      <a class="footer__consumidor" href={sitio.defensaConsumidorUrl} target="_blank" rel="noopener">
+        Defensa de las y los Consumidores. Para reclamos, ingresá aquí
+      </a>
+    </p>
+    <p>
+      Hecho por <a href={sitio.creditos.url} target="_blank" rel="noopener">{sitio.creditos.nombre}</a>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    padding-block: var(--space-8) calc(var(--space-6) + 4.5rem);
+    background: var(--color-ink);
+    color: var(--color-on-dark);
+  }
+
+  .footer a {
+    color: var(--color-on-dark);
+    text-decoration: none;
+  }
+
+  .footer a:hover {
+    color: var(--color-white);
+    text-decoration: underline;
+  }
+
+  .footer :global(:focus-visible) {
+    box-shadow: 0 0 0 3px var(--color-ink), 0 0 0 6px var(--color-primary);
+  }
+
+  .footer__grid {
+    display: grid;
+    gap: var(--space-7);
+  }
+
+  .footer__brand :global(.logo) {
+    color: var(--color-white);
+  }
+
+  .footer__lema {
+    margin-top: var(--space-4);
+    max-width: 22rem;
+    color: var(--color-on-dark-muted);
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-style: italic;
+  }
+
+  .footer__social {
+    display: flex;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+  }
+
+  .footer__social a {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid rgb(243 230 220 / 0.25);
+    border-radius: var(--radius-pill);
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .footer__social a:hover {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-ink);
+  }
+
+  .footer__title {
+    margin-bottom: var(--space-4);
+    color: var(--color-primary);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .footer__list {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .footer__list li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    overflow-wrap: anywhere;
+  }
+
+  .footer__list :global(.icon) {
+    flex-shrink: 0;
+    margin-top: 0.2rem;
+    color: var(--color-primary);
+  }
+
+  .footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-5);
+    margin-top: var(--space-7);
+    padding-top: var(--space-5);
+    border-top: 1px solid rgb(243 230 220 / 0.15);
+    color: var(--color-on-dark-muted);
+    font-size: var(--text-sm);
+  }
+
+  .footer__bottom a {
+    color: var(--color-primary);
+    font-weight: 700;
+  }
+
+  .footer__bottom .footer__consumidor {
+    color: var(--color-on-dark);
+    font-weight: 600;
+    text-decoration: underline;
+  }
+
+  @media (min-width: 768px) {
+    .footer {
+      padding-bottom: var(--space-6);
+    }
+
+    .footer__grid {
+      grid-template-columns: 1.4fr 1.3fr 1fr;
+    }
+  }
+</style>

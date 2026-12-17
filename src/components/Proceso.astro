@@ -1,0 +1,138 @@
+---
+import Icon, { type NombreIcono } from './Icon.astro';
+
+const pasos: { icono: NombreIcono; titulo: string; texto: string }[] = [
+  { icono: 'draft', titulo: 'Definición técnica', texto: 'Analizamos el proyecto y cerramos el presupuesto.' },
+  {
+    icono: 'calendar',
+    titulo: 'Planificación',
+    texto: 'Desarrollamos el cronograma detallado de obra y establecemos los hitos de entrega.',
+  },
+  {
+    icono: 'hammer',
+    titulo: 'Ejecución',
+    texto: 'Construcción con seguimiento continuo y reportes de avance semanales.',
+  },
+  { icono: 'key', titulo: 'Entrega', texto: 'Inspección final, entrega de documentación y garantías.' },
+];
+---
+
+<section id="proceso" class="section section--cream" aria-labelledby="proceso-titulo">
+  <div class="container">
+    <div class="section-head section-head--center" data-reveal>
+      <p class="eyebrow">Nuestro proceso</p>
+      <h2 id="proceso-titulo" class="section-title">4 pasos simples hacia tu casa ideal</h2>
+    </div>
+
+    <ol class="timeline" role="list">
+      {
+        pasos.map((paso, i) => (
+          <li class="paso" data-reveal style={`--reveal-delay: ${i * 120}ms`}>
+            <div class="paso__marca">
+              <span class="paso__icono">
+                <Icon name={paso.icono} size={26} />
+              </span>
+            </div>
+            <div class="paso__contenido">
+              <p class="paso__numero">Paso {i + 1}</p>
+              <h3 class="paso__titulo">{paso.titulo}</h3>
+              <p class="paso__texto">{paso.texto}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .timeline {
+    position: relative;
+    display: grid;
+    gap: var(--space-6);
+    max-width: 34rem;
+    margin-inline: auto;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    top: 1.75rem;
+    bottom: 1.75rem;
+    left: 1.75rem;
+    width: 2px;
+    transform: translateX(-50%);
+    background: repeating-linear-gradient(
+      to bottom,
+      var(--color-primary) 0 8px,
+      transparent 8px 14px
+    );
+  }
+
+  .paso {
+    position: relative;
+    display: grid;
+    grid-template-columns: 3.5rem 1fr;
+    gap: var(--space-4);
+    align-items: start;
+  }
+
+  .paso__icono {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-white);
+    border: 2px solid var(--color-primary);
+    color: var(--color-primary-strong);
+    box-shadow: 0 0 0 6px var(--color-cream);
+  }
+
+  .paso__numero {
+    color: var(--color-primary-strong);
+    font-size: var(--text-xs);
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .paso__titulo {
+    margin-top: var(--space-1);
+    font-size: var(--text-xl);
+  }
+
+  .paso__texto {
+    margin-top: var(--space-2);
+    color: var(--color-muted);
+  }
+
+  @media (min-width: 900px) {
+    .timeline {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      max-width: none;
+    }
+
+    .timeline::before {
+      top: 1.75rem;
+      bottom: auto;
+      left: 12.5%;
+      right: 12.5%;
+      width: auto;
+      height: 2px;
+      transform: translateY(-50%);
+      background: repeating-linear-gradient(
+        to right,
+        var(--color-primary) 0 8px,
+        transparent 8px 14px
+      );
+    }
+
+    .paso {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      text-align: center;
+    }
+  }
+</style>

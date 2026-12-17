@@ -1,0 +1,351 @@
+---
+import { Picture } from 'astro:assets';
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import { obras } from '../data/obras';
+import { instagramPosts } from '../data/instagram';
+import { sitio } from '../data/sitio';
+
+// Las URLs de ejemplo (con "EJEMPLO") no se embeben: se muestran como tarjetas que llevan al perfil.
+// Se quitan los parámetros de tracking (utm_source, etc.): el embed oficial usa solo la ruta del post.
+const limpiarUrl = (url: string): string => {
+  const { origin, pathname } = new URL(url);
+  return `${origin}${pathname.endsWith('/') ? pathname : `${pathname}/`}`;
+};
+
+const posts = instagramPosts.map((url) => {
+  const esEjemplo = url.includes('EJEMPLO');
+  const tipo = url.includes('/reel/') ? 'Reel' : 'Publicación';
+  return { url: esEjemplo ? sitio.redes.instagram : limpiarUrl(url), esEjemplo, tipo };
+});
+const hayEmbedsReales = posts.some((post) => !post.esEjemplo);
+---
+
+<section id="obras" class="obras" aria-labelledby="obras-titulo">
+  <div class="section section--white">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Obras realizadas</p>
+        <h2 id="obras-titulo" class="section-title">Casas que ya tienen historia</h2>
+        <p class="section-lead">Conocé algunos de nuestros trabajos completados en Santa Fe y la región.</p>
+      </div>
+
+      <ul class="obras__grid" role="list">
+        {
+          obras.map((obra, i) => (
+            <li class:list={['obra', `obra--${i + 1}`, { 'obra--sin-foto': !obra.foto }]} data-reveal style={`--reveal-delay: ${i * 80}ms`}>
+              <figure>
+                {obra.foto ? (
+                  <Picture
+                    src={obra.foto}
+                    formats={['avif', 'webp']}
+                    alt={obra.alt}
+                    widths={[480, 720, 960, 1200]}
+                    sizes="(min-width: 1024px) 50vw, 100vw"
+                    fit="cover"
+                    loading="lazy"
+                    decoding="async"
+                    class="obra__img"
+                  />
+                ) : (
+                  <div class="obra__placeholder" aria-hidden="true">
+                    <Logo conTexto={false} idPrefix={`logo-obra-${i}`} />
+                  </div>
+                )}
+                <figcaption class="obra__caption">
+                  <span class="obra__localidad">
+                    <Icon name="pin" size={16} />
+                    {obra.localidad}
+                  </span>
+                  <span class="obra__titulo">{obra.titulo}</span>
+                  <span class="obra__modelo">{obra.modelo}</span>
+                </figcaption>
+              </figure>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+
+  <div class="section ig" data-ig data-ig-embeds={hayEmbedsReales ? 'true' : 'false'}>
+    <div class="container">
+      <div class="ig__head" data-reveal>
+        <div>
+          <p class="eyebrow">Instagram</p>
+          <h2 class="section-title">Mirá cómo construimos</h2>
+          <p class="section-lead">Avances de obra, detalles y entregas, contados desde adentro.</p>
+        </div>
+        <a class="btn btn--outline" href={sitio.redes.instagram} target="_blank" rel="noopener">
+          <Icon name="instagram" />
+          Seguinos en Instagram
+        </a>
+      </div>
+
+      <ul class="ig__grid" role="list">
+        {
+          posts.map((post, i) => (
+            <li class="ig__item">
+              {post.esEjemplo ? (
+                <div class="ig-card">
+                  <Icon name="instagram" size={36} />
+                  <p class="ig-card__texto">
+                    {post.tipo} de <strong>@{sitio.redes.instagramUsuario}</strong>
+                  </p>
+                  <a class="btn btn--sm" href={post.url} target="_blank" rel="noopener">
+                    Ver en Instagram<span class="visually-hidden"> (perfil de @{sitio.redes.instagramUsuario})</span>
+                  </a>
+                </div>
+              ) : (
+                <blockquote
+                  class="instagram-media ig-card"
+                  data-instgrm-permalink={post.url}
+                  data-instgrm-version="14"
+                >
+                  <Icon name="instagram" size={36} />
+                  <p class="ig-card__texto">
+                    {post.tipo} de <strong>@{sitio.redes.instagramUsuario}</strong>
+                  </p>
+                  <a class="btn btn--sm" href={post.url} target="_blank" rel="noopener">
+                    Ver en Instagram<span class="visually-hidden"> ({post.tipo.toLowerCase()} {i + 1})</span>
+                  </a>
+                </blockquote>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .obras__grid {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .obra figure {
+    position: relative;
+    height: 100%;
+    min-height: 18rem;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--color-sand);
+  }
+
+  .obra :global(picture) {
+    display: block;
+    height: 100%;
+  }
+
+  .obra__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s var(--ease-out);
+  }
+
+  .obra--4 .obra__img {
+    object-position: center 30%;
+  }
+
+  .obra:hover .obra__img {
+    transform: scale(1.04);
+  }
+
+  .obra__placeholder {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background:
+      radial-gradient(circle at 30% 20%, rgb(255 255 255 / 0.35), transparent 60%),
+      var(--color-primary);
+    color: var(--color-white);
+  }
+
+  .obra__placeholder :global(.logo__mark) {
+    width: 8rem;
+    opacity: 0.9;
+  }
+
+  .obra__caption {
+    position: absolute;
+    inset: auto var(--space-3) var(--space-3);
+    display: grid;
+    gap: 0.1rem;
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    background: rgb(255 248 243 / 0.94);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .obra__localidad {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    color: var(--color-primary-strong);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .obra__titulo {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 600;
+  }
+
+  .obra__modelo {
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+  }
+
+  /* ===== Instagram ===== */
+  .ig {
+    background:
+      radial-gradient(circle at 10% 0%, rgb(245 96 50 / 0.1), transparent 40%),
+      var(--color-primary-tint);
+  }
+
+  .ig__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-5);
+    margin-bottom: var(--space-7);
+  }
+
+  .ig__grid {
+    display: grid;
+    gap: var(--space-5);
+    align-items: start;
+  }
+
+  /* Reserva aproximada del alto de un embed de Instagram (~650–690 px) para evitar saltos de layout. */
+  .ig__item {
+    min-width: 0;
+    min-height: 40rem;
+  }
+
+  .ig-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+    min-height: 40rem;
+    margin: 0;
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    background:
+      linear-gradient(160deg, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.6)),
+      var(--color-primary-soft);
+    border: 1px dashed var(--color-line-strong);
+    color: var(--color-ink);
+    text-align: center;
+  }
+
+  .ig-card > :global(.icon) {
+    color: var(--color-primary-strong);
+  }
+
+  .ig-card__texto {
+    color: var(--color-ink-soft);
+  }
+
+  .ig__item :global(iframe.instagram-media-rendered) {
+    min-width: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    border-radius: var(--radius-lg) !important;
+    box-shadow: var(--shadow-md) !important;
+  }
+
+  @media (min-width: 640px) {
+    .obras__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ig__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .obras__grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-auto-rows: 15rem;
+    }
+
+    .obra--1 {
+      grid-column: span 4;
+      grid-row: span 2;
+    }
+
+    .obra--2 {
+      grid-column: span 8;
+      grid-row: span 2;
+    }
+
+    .obra--3 {
+      grid-column: span 7;
+      grid-row: span 2;
+    }
+
+    .obra--4 {
+      grid-column: span 5;
+      grid-row: span 2;
+    }
+
+    .ig__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>
+
+<script>
+  declare global {
+    interface Window {
+      instgrm?: { Embeds: { process: () => void } };
+    }
+  }
+
+  const seccion = document.querySelector<HTMLElement>('[data-ig]');
+
+  const cargarEmbeds = (): void => {
+    if (window.instgrm) {
+      window.instgrm.Embeds.process();
+      return;
+    }
+    const script = document.createElement('script');
+    script.src = 'https://www.instagram.com/embed.js';
+    script.async = true;
+    script.addEventListener('load', () => window.instgrm?.Embeds.process());
+    document.body.appendChild(script);
+  };
+
+  if (seccion && seccion.dataset.igEmbeds === 'true') {
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entradas) => {
+          if (entradas.some((entrada) => entrada.isIntersecting)) {
+            observer.disconnect();
+            cargarEmbeds();
+          }
+        },
+        { rootMargin: '400px 0px' },
+      );
+      observer.observe(seccion);
+    } else {
+      cargarEmbeds();
+    }
+  }
+</script>

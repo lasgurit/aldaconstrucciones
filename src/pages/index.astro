@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import QuienesSomos from '../components/QuienesSomos.astro';
+import Modelos from '../components/Modelos.astro';
+import Modalidades from '../components/Modalidades.astro';
+import SteelFraming from '../components/SteelFraming.astro';
+import Obras from '../components/Obras.astro';
+import Proceso from '../components/Proceso.astro';
+import Testimonios from '../components/Testimonios.astro';
+import Contacto from '../components/Contacto.astro';
+import { sitio } from '../data/sitio';
+
+const origen = new URL('/', Astro.site).origin;
+const schema = [
+  {
+    '@type': 'WebPage',
+    '@id': `${origen}/#pagina`,
+    url: `${origen}/`,
+    name: `${sitio.nombre} | Casas en sistema norteamericano en Santa Fe`,
+    description: sitio.descripcion,
+    inLanguage: 'es-AR',
+    isPartOf: { '@id': `${origen}/#sitio` },
+    about: { '@id': `${origen}/#empresa` },
+    primaryImageOfPage: new URL('/og-image.jpg', Astro.site).href,
+  },
+];
+---
+
+<Base schema={schema}>
+  <Hero />
+  <QuienesSomos />
+  <Modelos />
+  <Modalidades />
+  <SteelFraming />
+  <Obras />
+  <Proceso />
+  <Testimonios />
+  <Contacto />
+</Base>

@@ -1,0 +1,150 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFlotante from '../components/WhatsAppFlotante.astro';
+import IconSprite from '../components/IconSprite.astro';
+import frauncesWoff2 from '@fontsource-variable/fraunces/files/fraunces-latin-soft-normal.woff2?url';
+import figtreeWoff2 from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url';
+import { sitio, mapaLinkUrl, servicios } from '../data/sitio';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Nodos JSON-LD propios de la página (WebPage, BreadcrumbList, etc.). */
+  schema?: Record<string, unknown>[];
+  ogType?: 'website' | 'article';
+}
+
+const {
+  title = `${sitio.nombre} | Casas en sistema norteamericano en Santa Fe`,
+  description = sitio.descripcion,
+  schema = [],
+  ogType = 'website',
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const origen = canonical.origin;
+const ogImage = new URL('/og-image.jpg', Astro.site);
+
+const empresa = {
+  '@type': 'HomeAndConstructionBusiness',
+  '@id': `${origen}/#empresa`,
+  name: sitio.nombre,
+  slogan: sitio.lema,
+  description: sitio.descripcion,
+  url: `${origen}/`,
+  logo: new URL('/icons/icon-512.png', Astro.site).href,
+  image: ogImage.href,
+  email: sitio.email,
+  telephone: sitio.whatsapp.visible.replace(/\s/g, ''),
+  hasMap: mapaLinkUrl,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: sitio.direccion.calle,
+    addressLocality: sitio.direccion.ciudad,
+    addressRegion: sitio.direccion.provincia,
+    addressCountry: sitio.direccion.codigoPais,
+  },
+  areaServed: [
+    { '@type': 'State', name: 'Santa Fe' },
+    { '@type': 'State', name: 'Entre Ríos' },
+  ],
+  knowsAbout: ['Wood framing', 'Construcción en seco', 'Sistema constructivo norteamericano', 'Casas modulares'],
+  makesOffer: servicios.map((servicio) => ({
+    '@type': 'Offer',
+    itemOffered: { '@type': 'Service', name: servicio, areaServed: 'Santa Fe, Argentina' },
+  })),
+  sameAs: [sitio.redes.facebook, sitio.redes.instagram],
+};
+
+const sitioWeb = {
+  '@type': 'WebSite',
+  '@id': `${origen}/#sitio`,
+  url: `${origen}/`,
+  name: sitio.nombre,
+  inLanguage: 'es-AR',
+  publisher: { '@id': `${origen}/#empresa` },
+};
+
+const datosEstructurados = {
+  '@context': 'https://schema.org',
+  '@graph': [empresa, sitioWeb, ...schema],
+};
+---
+
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical.href} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#fff8f3" />
+    <meta name="geo.region" content="AR-S" />
+    <meta name="geo.placename" content="Santa Fe, Argentina" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="preload" href={frauncesWoff2} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={figtreeWoff2} as="font" type="font/woff2" crossorigin />
+
+    <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content={sitio.nombre} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={ogImage.href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Casa terminada construida por ALDA Construcciones" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage.href} />
+
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(datosEstructurados)} />
+  </head>
+  <body>
+    <IconSprite />
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <Header />
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <WhatsAppFlotante />
+
+    <script>
+      const elementos = document.querySelectorAll<HTMLElement>('[data-reveal]');
+      const reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (reducido || !('IntersectionObserver' in window)) {
+        elementos.forEach((el) => el.classList.add('is-visible'));
+      } else {
+        const observer = new IntersectionObserver(
+          (entradas) => {
+            entradas.forEach((entrada) => {
+              if (entrada.isIntersecting) {
+                entrada.target.classList.add('is-visible');
+                observer.unobserve(entrada.target);
+              }
+            });
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
+        );
+        elementos.forEach((el) => observer.observe(el));
+      }
+    </script>
+  </body>
+</html>
